@@ -1,0 +1,29 @@
+-- Copy Code
+-- SQL: create DB and tables
+CREATE DATABASE IF NOT EXISTS cleaning_app CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE cleaning_app;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_sha1 CHAR(40) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS data (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  battery_percent INT,
+  motor_status VARCHAR(50),
+  cleaning_status VARCHAR(100),
+  battery_voltage FLOAT,
+  recorded_at DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS cleaning_schedules (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  scheduled_at DATETIME NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
